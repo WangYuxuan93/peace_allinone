@@ -19,6 +19,7 @@ class question_type(Enum):
     true_false = 2
     fill_in_the_blank = 3
     essay = 4
+    other = 5
 
 question_ability2type = {
     # extracting
@@ -56,6 +57,9 @@ question_ability2type = {
 
     # analyzing
     "analyzing-earthquake_risk": question_type.essay,
+
+    # other
+    "other": question_type.other,
 }
 
 grounding_format =              '这是一道填空题，结合提供的文本信息和图片（宽：$width，高：$height），回答答案并给出分析过程，仅返回JSON格式结果，例如：{"answer": [x_min, y_min, x_max, y_max], "reason", "XXX"}' if common.dataset_source == "cgs" else \
@@ -66,6 +70,8 @@ yes_no_format =                 '这是一道判断题，结合提供的文本�
                                 'This is a true/false question. Based on the provided text and image (width: $width, height: $height), analyze and answer the question in JSON format only, for example: {"answer": True, "reason": "XXX"}'
 essay_format  =                 '这是一道问答题，结合提供的文本信息和图片（宽：$width，高：$height），回答答案并从不同方面给出详细的分析过程，仅返回JSON格式结果，例如：{"answer": "high risk", "reason": "XXX"}' if common.dataset_source == "cgs" else \
                                 'This is a essay question. Based on the provided text and image (width: $width, height: $height), detailedly anylyze and answer the question from different aspects in JSON format only, for example: {"answer": "high risk", "reason": "1. XXX; 2. XXX; 3. XXX; ..."}'
+other_format  =                 '结合提供的文本信息和图片（宽：$width，高：$height），从不同方面深度思考给定的问题并回答它.' if common.dataset_source == "cgs" else \
+                                'Based on the provided text and image (width: $width, height: $height), deeply think the given question from different aspects then answer it.'
 question_ability2format = {
     # extracting
     "extracting-sheet_name": '这是一道填空题，结合提供的文本信息和图片（宽：$width，高：$height），回答答案并给出分析过程，仅返回JSON格式结果，例如：{"answer": "K-49-65(义县幅)", "reason": "XXX"}' if common.dataset_source == "cgs" else \
@@ -106,6 +112,9 @@ question_ability2format = {
 
     # analyzing
     "analyzing-earthquake_risk": essay_format,
+
+    # other
+    "other": other_format,
 }
 
 def ability2instruction(ability, image_size):
@@ -141,7 +150,7 @@ def format_question(question, meta):
 def get_component_instruction(component):
     component_keys = {
         "title": ("图幅名",) if common.dataset_source == "cgs" else \
-                 ("title_name",),
+                 ("title",),
         "scale": ("比例尺",) if common.dataset_source == "cgs" else \
                  ("scale",),
         "lonlat": ("经度范围", "纬度范围",) if common.dataset_source == "cgs" else \
@@ -149,8 +158,8 @@ def get_component_instruction(component):
         "index_map": ("WN", "N", "EN", "W", "E", "WS", "S", "ES",),
     }
     component_examples = {
-        "title": '{"图幅名": "G-47-04(中甸幅)"}' if common.dataset_source == "cgs" else \
-                 '{"title_name": Geologic map of the Valle 30\' x 60\' quadrangle, Coconino County, northern Arizona"}',
+        "title": '{"图幅名": "XXX"}' if common.dataset_source == "cgs" else \
+                 '{"title": "XXX"}',
         "scale": '{"比例尺": "1:XXX"}' if common.dataset_source == "cgs" else \
                  '{"scale": "1:XXX"}',
         "lonlat": '{"经度范围": "(X°X\'E, X°X\'E)", "纬度范围": "(X°X\'N, X°X\'N)"}' if common.dataset_source == "cgs" else \
@@ -176,8 +185,8 @@ def get_component_instruction(component):
 
 def get_basic_information(component, infos):
     if component == "title":
-        title_name = infos.get("图幅名") if common.dataset_source == "cgs" else infos.get("title_name")
-        return (("title", title_name),)
+        title = infos.get("图幅名") if common.dataset_source == "cgs" else infos.get("title")
+        return (("title", title),)
     elif component == "scale":
         scale = infos.get("比例尺") if common.dataset_source == "cgs" else infos.get("scale")
         scale = scale.replace(",", "").replace(" ", "")

@@ -31,9 +31,9 @@ class prompt_enhanced_QA:
 
     def select(self, question, question_type):
         component_path = os.path.join(common.cache_path(), "component", question_type + ".json")
-        if os.path.exists(component_path):
-            selected_components = json.loads(open(component_path).read())
-            return selected_components
+        #if os.path.exists(component_path):
+        #    selected_components = json.loads(open(component_path).read())
+        #    return selected_components
 
         examples = {"1": "XXX", "2": "XXX"}
         instructions = [
@@ -57,7 +57,7 @@ class prompt_enhanced_QA:
             f.write(json.dumps(selected_components, indent=4, ensure_ascii=False))
         return selected_components
     
-    def answer(self, information, knowledge, enhance_prompt, image_path, question, question_type):
+    def answer(self, information, knowledge, enhance_prompt, image_path, question, question_type="other"):
         instructions = list()
 
         # Context enhancement.
@@ -74,21 +74,22 @@ class prompt_enhanced_QA:
                 if information is not None:
                     for selected_component in selected_components:
                         selected_image_path = os.path.join(common.cache_path(), "det", information["name"], f"{selected_component}_0.png")
+                        print (f"selected_image_path: {selected_image_path}")
                         if os.path.exists(selected_image_path):
-                            instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(selected_image_path)}})
+                            instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(selected_image_path, common.scale)}})
                     if len(instructions) == 0:
                         if len(selected_components) > 0:
                             instructions.append({"type": "text", "text": f"Let's focus more on {', '.join(selected_components)}"})
-                        instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path)}})
+                        instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path, common.scale)}})
                 else:
                     if len(selected_components) > 0:
                         instructions.append({"type": "text", "text": f"Let's focus more on {', '.join(selected_components)}"})
-                    instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path)}})
+                    instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path, common.scale)}})
             # Both COT and JSON format + few-shot.
             question_instruction = prompt.ability2instruction(question_type, vision.image_size(image_path))
             instructions.append({"type": "text", "text": f"Instruction: {question_instruction}\n"})
         else:
-            instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path)}})
+            instructions.append({"type": "image_url", "image_url": {"url": api.local_image_to_data_url(image_path, common.scale)}})
             # JSON format + few-shot.
             question_instruction = prompt.ability2instruction(question_type, vision.image_size(image_path))
             question_instruction = question_instruction[:question_instruction.find('{"answer":')] + '{"answer": "XXX"}'
@@ -107,7 +108,7 @@ class prompt_enhanced_QA:
             print("Question Type:", question_type, flush=True)
             print("Question Instruction:", question_instruction, flush=True)
             print("Question:", question, flush=True)
-        answer = api.answer_wrapper(messages, structured=True)
+        answer = api.answer_wrapper(messages, structured=(question_type!="other"))
         return answer
 
 

@@ -1,0 +1,22 @@
+{"ability": "Extracting", "task": "sheet name", "question": "What is the name of this map?"}
+{"ability": "Extracting", "task": "scale", "question": "What is the scale of this map?"}
+{"ability": "Extracting", "task": "latitude", "question": "What is the latitude range of this map?"}
+{"ability": "Extracting", "task": "longitude", "question": "What is the longitude range of this map?"}
+{"ability": "Extracting", "task": "index map", "question": "What are the neighboring areas of this region?"}
+{"ability": "Grounding", "task": "title by name", "question": "What is the location (bounding box) of the title component on the geologic map?"}
+{"ability": "Grounding", "task": "scale by name", "question": "What is the location (bounding box) of the scale component on the geologic map?"}
+{"ability": "Grounding", "task": "legend by name", "question": "What is the location (bounding box) of the legend component on the geologic map?"}
+{"ability": "Grounding", "task": "main map by name", "question": "What is the location (bounding box) of the main map component on the geologic map?"}
+{"ability": "Grounding", "task": "title by intention", "question": "What location (bounding box) of the geologic map should I focus on to categorize, archive, and retrieve the geologic map?"}
+{"ability": "Grounding", "task": "scale by intention", "question": "What location (bounding box) of the geologic map should I focus on to measure distances and understand the terrain scale?"}
+{"ability": "Grounding", "task": "legend by intention", "question": "What location (bounding box) of the geologic map should I focus on to identify different geologic units and phenomena through the markings?"}
+{"ability": "Grounding", "task": "main map by intention", "question": "What location (bounding box) of the geologic map should I focus on to identify the distribution of specific geologic resources?"}
+{"ability": "Referring", "task": "color by rock", "question": "In this geologic map, what legend color is used to represent the rock name of ${rock_name}?"}
+{"ability": "Referring", "task": "rock by color", "question": "In this geologic map, what is the rock name whose legend color is closest to ${rock_color}?"}
+{"ability": "Reasoning", "task": "area comparison", "question": "Regarding the rock name in main map, which one ranks third in area among 4 choices?"}
+{"ability": "Reasoning", "task": "fault existence", "question": "If the area represented by the geologic map is equally divided into a 3x3 grid, is there a fault in the grid located in the ${direction} direction?"}
+{"ability": "Reasoning", "task": "lithology composition", "question": "In this geologic map, which type of primary lithology has the largest proportion?"}
+{"ability": "Reasoning", "task": "lonlat localization", "question": "Can you infer the most likely title of the map in which (longitude:-81.5, latitude:35.25) is located?"}
+{"ability": "Reasoning", "task": "physical area", "question": "What's the physical area of this region in the geologic map according to the longitude and latitude range?"}
+{"ability": "Reasoning", "task": "physical area", "question": "What's the physical area of this region in the geologic map according to the scale ratio?"}
+{"ability": "Analyzing", "task": "earthquake risk", "question": "Based on this geologic map, please analyze the seismic risk in this area from possibility and societal impact?"}

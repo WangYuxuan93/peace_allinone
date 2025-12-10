@@ -2,12 +2,12 @@ import os
 os.sys.path.append(f"{os.path.dirname(os.path.realpath(__file__))}/..")
 import json
 from utils import api, prompt, vision, common
-from agents import geographer_agent, seismologist_agent
+from agents import seismologist_agent #, geographer_agent
 
 class domain_knowledge_injection:
     def __init__(self):
         self.seismologist = seismologist_agent()
-        self.geographer = geographer_agent()
+        #self.geographer = geographer_agent()
 
     def select(self, question, knowledge):
         knowledge_types = list(knowledge.keys())
@@ -56,7 +56,11 @@ class domain_knowledge_injection:
             common.is_valid_latitude(min_lat) and \
             common.is_valid_latitude(max_lat):
                 seismic_data = self.seismologist.get_knowledge(min_lon, min_lat, max_lon, max_lat)
-                geographical_data = self.geographer.get_knowledge(min_lon, min_lat, max_lon, max_lat)
+                #geographical_data = self.geographer.get_knowledge(min_lon, min_lat, max_lon, max_lat)
+                geographical_data = {
+                    "landcover_distribution": "unknown", 
+                    "population_density": "unknown",
+                }
                 knowledge = seismic_data | geographical_data
             else:
                 knowledge = dict()

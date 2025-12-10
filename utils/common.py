@@ -4,13 +4,16 @@ import ee
 from datetime import date
 import api
 
-echo = False
+echo = True
+api_key = "{your_openai_API_key}"
 model_name = "gpt-4o"
 dataset_source = "usgs"
+#dataset_source = "cgs"
+scale = 0.5#1.0 # tradeoff bewtween perf. and speed.
 
 # initialize Google Earth Engine.
-ee.Authenticate(auth_mode="notebook")
-ee.Initialize()
+#ee.Authenticate(auth_mode="notebook")
+#ee.Initialize()
 
 def today_date():
     today = date.today()

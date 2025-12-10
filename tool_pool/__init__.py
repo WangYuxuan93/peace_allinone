@@ -2,7 +2,7 @@ import os
 os.sys.path.append(f"{os.path.dirname(os.path.realpath(__file__))}")
 from .map_component_detector import map_component_detector
 from .map_legend_detector import map_legend_detector
-from .k2_knowledge_db import k2_knowledge_db, geological_knwoledge_type
+from .knowledge_db import knowledge_db, geological_knwoledge_type
 from .active_fault_db import active_fault_db
 from .history_earthquake_db import history_earthquake_db
 from .landcover_type_api import landcover_type_api

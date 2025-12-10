@@ -3,7 +3,7 @@ os.sys.path.append(f"{os.path.dirname(os.path.realpath(__file__))}/..")
 import cv2
 import json
 from utils import api, prompt, vision, common
-from tool_pool import k2_knowledge_db, geological_knwoledge_type
+from tool_pool import geological_knwoledge_type #,knowledge_db
 from tool_pool import map_component_detector
 from tool_pool import map_legend_detector
 from tool_pool import rock_type_and_age_db
@@ -12,7 +12,7 @@ class geologist_agent:
     def __init__(self):
         self.map_component_detector = map_component_detector()
         self.map_legend_detector = map_legend_detector()
-        #self.k2_knowledge_db = k2_knowledge_db()
+        #self.knowledge_db = knowledge_db()
         self.rock_type_db = rock_type_and_age_db("type")
         self.rock_age_db = rock_type_and_age_db("age")
 
@@ -89,14 +89,17 @@ class geologist_agent:
             rock_age = self.rock_age_db.get_rock_type_or_age(query)
             geological_knowledge = {"rock_age": rock_age}
         elif type == geological_knwoledge_type.Component_Usage:
-            component_usage_knowledge = self.k2_knowledge_db.get_component_usage_knowledge(query)
-            geological_knowledge = {"component_usage_knowledge": component_usage_knowledge}
+            #component_usage_knowledge = self.knowledge_db.get_component_usage_knowledge(query)
+            #geological_knowledge = {"component_usage_knowledge": component_usage_knowledge}
+            geological_knowledge = {"component_usage_knowledge": "unknown"}
         elif type == geological_knwoledge_type.Downstream_Task:
-            downstream_task_knowledge = self.k2_knowledge_db.get_downstream_task_knowledge(query)
-            geological_knowledge = {"downstream_task_knowledge": downstream_task_knowledge}
+            #downstream_task_knowledge = self.knowledge_db.get_downstream_task_knowledge(query)
+            #geological_knowledge = {"downstream_task_knowledge": downstream_task_knowledge}
+            geological_knowledge = {"downstream_task_knowledge": "unknown"}
         elif type == geological_knwoledge_type.Rock_Des:
-            rock_knowledge = self.k2_knowledge_db.get_rock_knowledge(query)
-            geological_knowledge = {"rock_knowledge": rock_knowledge}
+            #rock_knowledge = self.knowledge_db.get_rock_knowledge(query)
+            #geological_knowledge = {"rock_knowledge": rock_knowledge}
+            geological_knowledge = {"rock_knowledge": "unknown"}
         return geological_knowledge
 
 

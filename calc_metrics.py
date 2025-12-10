@@ -27,6 +27,8 @@ client = AzureOpenAI(
     max_retries=0,
 )
 
+
+
 def answer_wrapper(messages, model_name="4o", max_tks=2048, temperature=0.0, structured=False):
     answer = None
     response = None

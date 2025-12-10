@@ -9,7 +9,9 @@ class geographer_agent:
     def __init__(self):
         self.landcover_type_api = landcover_type_api()
         self.population_density_api = population_density_api()
+        self.init = False
 
+    
     def get_knowledge(self, min_lon, min_lat, max_lon, max_lat):
         landcover_distribution = self.landcover_type_api.get_landcover_distribution(min_lon, min_lat, max_lon, max_lat)
         population_density = self.population_density_api.get_population_density(min_lon, min_lat, max_lon, max_lat)
@@ -18,6 +20,16 @@ class geographer_agent:
             "population_density": population_density,
         }
         return geographical_data
+    
+    """
+
+    def get_knowledge(self, min_lon, min_lat, max_lon, max_lat):
+        geographical_data = {
+            "landcover_distribution": "unknown", 
+            "population_density": "unknown",
+        }
+        return geographical_data
+    """
 
 if __name__ == "__main__":
     min_lon = 108.00#E

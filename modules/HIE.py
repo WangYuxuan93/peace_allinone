@@ -16,7 +16,7 @@ class hierarchical_information_extraction:
         name = common.path2name(image_path)
         meta_path = os.path.join(common.cache_path(), "meta", name + ".json")
         if os.path.exists(meta_path):
-            meta = json.loads(open(meta_path).read())
+            meta = json.loads(open(meta_path, "r", encoding="utf-8").read())
             return meta
 
         # get headers of geologic map.
@@ -24,7 +24,7 @@ class hierarchical_information_extraction:
         meta["date"] = common.today_date()
         meta["name"] = name
         meta["version"] = "v1.0"
-        meta["source"] = common.dataset_source
+        meta["source"] = "unknown"
         meta["size"] = {"width": image.shape[1], "height": image.shape[0]}
         meta["regions"] = dict()
         meta["legend"] = dict()
@@ -83,7 +83,12 @@ class hierarchical_information_extraction:
             ]
 
             answer = api.answer_wrapper(messages, structured=True)
-            infos = eval(answer)
+            #infos = eval(answer)
+            try:
+                infos = json.loads(answer)
+            except json.JSONDecodeError:
+                print("###### 解析失败，原始 answer =", answer)
+                raise
             key_value_pairs = prompt.get_basic_information(region_name, infos)
             for key, value in key_value_pairs:
                 meta["information"][key] = value
